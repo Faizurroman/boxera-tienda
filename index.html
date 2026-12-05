@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boxera.pe | iPhone, Samsung, iPad y Mac con garantía de 12 meses</title>
+<meta name="description" content="Tienda oficial Boxera: iPhone, Samsung, iPad, MacBook y Apple Watch con garantía de 12 meses. 3 tiendas en Lima, delivery gratis en Lima Metropolitana y envíos a todo el Perú.">
+<meta name="theme-color" content="#0a0c1f">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<!-- DEPLOY STEP: cambiar og:url y og:image por la URL absoluta publicada -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boxera.pe | Tecnología que conecta">
+<meta property="og:description" content="iPhone, Samsung, iPad y Mac con garantía de 12 meses. Envíos a todo el Perú.">
+<meta property="og:url" content="https://boxera.pe/">
+<meta property="og:image" content="assets/img/hero-ip17pm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<!-- Ambiente fijo de fondo -->
+<div class="ambient" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="grain"></i></div>
+
+<!-- Barra de promos -->
+<div class="promo" role="region" aria-label="Beneficios">
+  <div class="promo-track">
+    <span>Envío gratis a todo el Perú en equipos</span><span>Garantía real de 12 meses</span><span>Delivery gratis en Lima Metropolitana</span><span>Mica + case + cargador de regalo</span><span>Separa tu equipo desde S/ 50</span><span>Aceptamos tu equipo como parte de pago</span>
+    <span aria-hidden="true">Envío gratis a todo el Perú en equipos</span><span aria-hidden="true">Garantía real de 12 meses</span><span aria-hidden="true">Delivery gratis en Lima Metropolitana</span><span aria-hidden="true">Mica + case + cargador de regalo</span><span aria-hidden="true">Separa tu equipo desde S/ 50</span><span aria-hidden="true">Aceptamos tu equipo como parte de pago</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#/" class="brand" aria-label="Boxera, ir al inicio">
+      <img src="assets/img/logo-mark.png" alt="" width="40" height="40">
+      <span class="wordmark">BOXERA<small>Tecnología que conecta</small></span>
+    </a>
+    <nav class="links" aria-label="Principal">
+      <a href="#/tienda/iphone">iPhone</a>
+      <a href="#/tienda/samsung">Samsung</a>
+      <a href="#/tienda/ipad">iPad</a>
+      <a href="#/tienda/mac">MacBook</a>
+      <a href="#/tienda/watch">Watch</a>
+      <a href="#/tienda/accesorios">Accesorios</a>
+      <a href="#/servicios">Servicios</a>
+      <a href="#/tiendas">Tiendas</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="openSearch" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="icon-btn" href="#/cuenta" id="accountBtn" aria-label="Mi cuenta">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span class="acc-name" id="accName"></span>
+      </a>
+      <button class="icon-btn cart-btn" id="openCart" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+        <span class="count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menú móvil -->
+<div class="mnav" id="mnav" hidden>
+  <a href="#/tienda/iphone">iPhone</a><a href="#/tienda/samsung">Samsung</a><a href="#/tienda/ipad">iPad</a><a href="#/tienda/mac">MacBook</a><a href="#/tienda/watch">Watch</a><a href="#/tienda/accesorios">Accesorios</a><a href="#/servicios">Servicios</a><a href="#/tiendas">Tiendas</a><a href="#/cuenta">Mi cuenta</a>
+</div>
+
+<main id="main" tabindex="-1">
+
+<!-- ═════════════ INICIO ═════════════ -->
+<div id="view-home" class="view">
+
+  <!-- HERO: la caja que se abre con el scroll -->
+  <section class="hero" id="hero" aria-label="Boxera, tecnología que conecta">
+    <div class="stage">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <svg class="neon-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="nl nl1" d="M-20 700 C 300 640, 420 520, 700 560 S 1200 760, 1640 600"/>
+        <path class="nl nl2" d="M-20 260 C 260 300, 520 180, 820 240 S 1300 120, 1640 220"/>
+      </svg>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 -100 400 520" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5677ff"/><stop offset="1" stop-color="#2a42c2"/></linearGradient>
+            <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3384"/><stop offset="1" stop-color="#bd0d52"/></linearGradient>
+            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7e96ff"/><stop offset="1" stop-color="#3d63f5"/></linearGradient>
+            <linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061a"/><stop offset="1" stop-color="#1b1f55"/></linearGradient>
+            <radialGradient id="gGlow"><stop offset="0" stop-color="#ff3d86" stop-opacity=".9"/><stop offset=".5" stop-color="#5d7dff" stop-opacity=".35"/><stop offset="1" stop-color="#5d7dff" stop-opacity="0"/></radialGradient>
+            <clipPath id="cOpen"><polygon points="70,175 200,100 330,175 200,250"/></clipPath>
+            <clipPath id="cPhones"><polygon points="70,175 200,250 330,175 400,175 400,-100 0,-100 0,175"/></clipPath>
+            <filter id="fBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <!-- pedestal neón -->
+          <ellipse cx="200" cy="392" rx="196" ry="66" fill="none" stroke="#f5196e" stroke-width="6" opacity=".55" filter="url(#fBlur)"/>
+          <ellipse cx="200" cy="392" rx="196" ry="66" fill="none" stroke="#ff6aa5" stroke-width="1.6"/>
+          <ellipse cx="200" cy="392" rx="160" ry="52" fill="none" stroke="#5d7dff" stroke-width="1.4" stroke-dasharray="4 8" opacity=".8"/>
+          <ellipse cx="200" cy="400" rx="140" ry="30" fill="#000" opacity=".45" filter="url(#fBlur)"/>
+          <!-- interior de la caja -->
+          <g clip-path="url(#cOpen)">
+            <polygon points="70,175 200,100 330,175 200,250" fill="url(#gIn)"/>
+            <polygon points="70,175 200,100 200,170 70,245" fill="#0c0e2e"/>
+            <polygon points="200,100 330,175 330,245 200,170" fill="#160b2f"/>
+            <ellipse class="inner-glow" cx="200" cy="190" rx="110" ry="60" fill="url(#gGlow)"/>
+          </g>
+          <!-- resplandor detrás de los teléfonos -->
+          <!-- teléfonos que salen de la caja -->
+          <g clip-path="url(#cPhones)">
+            <g class="ph-back-g"><image href="assets/img/hero-ip17p.png" x="86" y="272" width="190" height="212" transform="rotate(-9 181 378)"/></g>
+            <g class="ph-front-g"><image href="assets/img/hero-ip17pm.png" x="128" y="262" width="200" height="223" transform="rotate(4 228 373)"/></g>
+          </g>
+          <!-- caras frontales -->
+          <polygon points="70,175 200,250 200,390 70,315" fill="url(#gL)"/>
+          <polygon points="200,250 330,175 330,315 200,390" fill="url(#gR)"/>
+          <text x="84" y="206" transform="skewY(30)" fill="#fff" font-family="Montserrat, sans-serif" font-weight="800" font-size="24" textLength="104" lengthAdjust="spacingAndGlyphs">BOXERA</text>
+          <text x="88" y="226" transform="skewY(30)" fill="#c9d3ff" font-family="Montserrat, sans-serif" font-weight="600" font-size="8.4" textLength="96" lengthAdjust="spacingAndGlyphs">TECNOLOGÍA QUE CONECTA</text>
+          <image href="assets/img/logo-mark.png" x="232" y="398" width="64" height="64" transform="skewY(-30)" opacity=".95"/>
+          <polyline points="70,175 200,250 330,175" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+          <line x1="200" y1="250" x2="200" y2="390" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+          <!-- chispas -->
+          <g class="spark"><circle class="spark-pulse" cx="96" cy="40" r="2.4" fill="#fff"/><circle class="spark-pulse" cx="318" cy="10" r="1.8" fill="#ff6aa5"/><circle class="spark-pulse" cx="300" cy="120" r="2.2" fill="#9db0ff"/><circle class="spark-pulse" cx="110" cy="-40" r="1.6" fill="#ff6aa5"/></g>
+          <!-- tapa -->
+          <g class="lid-g">
+            <polygon points="70,159 200,234 200,250 70,175" fill="#2f4bd4"/>
+            <polygon points="200,234 330,159 330,175 200,250" fill="#cf1460"/>
+            <polygon points="70,159 200,84 330,159 200,234" fill="url(#gT)"/>
+            <image href="assets/img/logo-mark.png" x=".27" y=".27" width=".46" height=".46" transform="matrix(130,-75,130,75,70,159)"/>
+            <polyline points="70,159 200,234 330,159" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="band b1" data-a="0" data-b="0.30">
+        <p class="eyebrow chip">Tienda oficial · 359 mil seguidores</p>
+        <h1 class="split">Tecnología que conecta.</h1>
+        <p class="sub">iPhone, Samsung, iPad, Mac y Watch con garantía real de 12 meses.</p>
+        <div class="cta-row hero-static-cta"><a class="btn btn-pink" href="#/tienda/iphone">Ver iPhones</a><a class="btn btn-ghost" href="#/tienda">Toda la tienda</a></div>
+      </div>
+      <div class="band b2" data-a="0.30" data-b="0.56">
+        <h2 class="split">Original. Sellado. Tuyo.</h2>
+        <p class="sub">Lo abres tú. Nadie lo abrió antes.</p>
+      </div>
+      <div class="band b3" data-a="0.56" data-b="0.80">
+        <h2 class="split">Y viene con regalo.</h2>
+        <p class="sub">Mica, case y cargador completo en cada iPhone.</p>
+      </div>
+      <div class="band b4" data-a="0.80" data-b="1.01">
+        <h2 class="split">Elige el tuyo.</h2>
+        <p class="sub">Delivery gratis en Lima. Envíos a todo el Perú.</p>
+        <div class="cta-row">
+          <a class="btn btn-pink" href="#/tienda/iphone">Ver iPhones</a>
+          <a class="btn btn-ghost" href="#/tienda">Toda la tienda</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span>Desliza para abrir</div>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="sec cats" aria-labelledby="catsT">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Categorías</p>
+        <h2 id="catsT">¿Qué vas a estrenar?</h2>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- Lo más pedido -->
+  <section class="sec" aria-labelledby="topT">
+    <div class="wrap">
+      <div class="sec-head row reveal">
+        <div><p class="kicker">Lo más pedido</p><h2 id="topT">Los que más se llevan</h2></div>
+        <div class="tabs" role="tablist" aria-label="Filtrar destacados">
+          <button role="tab" aria-selected="true" data-top="all">Todos</button>
+          <button role="tab" aria-selected="false" data-top="iphone">iPhone</button>
+          <button role="tab" aria-selected="false" data-top="other">iPad, Mac y Watch</button>
+        </div>
+      </div>
+      <div class="p-grid" id="topGrid"></div>
+      <div class="center"><a class="btn btn-ghost" href="#/tienda">Ver todo el catálogo</a></div>
+    </div>
+  </section>
+
+  <!-- Oferta con cuenta regresiva -->
+  <section class="sec deal-sec" aria-labelledby="dealT">
+    <div class="wrap">
+      <div class="deal reveal">
+        <div class="deal-copy">
+          <p class="kicker pink">Oferta de la semana</p>
+          <h2 id="dealT">iPhone 16 Pro Max</h2>
+          <p class="deal-price"><s>S/ 6,400</s><strong>S/ 5,900</strong></p>
+          <p class="muted">256 GB · Titanio desierto, natural, blanco y negro. Con mica, case y cargador de regalo.</p>
+          <div class="countdown" id="countdown" aria-live="off">
+            <div><b data-cd="d">00</b><span>días</span></div>
+            <div><b data-cd="h">00</b><span>horas</span></div>
+            <div><b data-cd="m">00</b><span>min</span></div>
+            <div><b data-cd="s">00</b><span>seg</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-pink" href="#/producto/iphone-16-pro-max">Lo quiero</a>
+            <button class="btn btn-ghost" data-quickadd="iphone-16-pro-max">Agregar al carrito</button>
+          </div>
+        </div>
+        <div class="deal-art" aria-hidden="true">
+          <div class="ring r1"></div><div class="ring r2"></div>
+          <img src="assets/img/ip16pm.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="sec" aria-labelledby="benT">
+    <div class="wrap">
+      <div class="sec-head reveal center-head">
+        <p class="kicker">Por qué Boxera</p>
+        <h2 id="benT">Comprar tu equipo no tiene que dar miedo.</h2>
+      </div>
+      <ul class="benefits stagger">
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Garantía de 12 meses</h3><p>Todos nuestros celulares la tienen. Por escrito.</p></li>
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><h3>Delivery gratis en Lima</h3><p>Lima Metropolitana, todos los días.</p></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Envíos a todo el Perú</h3><p>A provincia con Olva Courier. Gratis en equipos.</p></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4z"/><path d="M4 11h16M8 15h3"/></svg><h3>Pago seguro</h3><p>Tarjeta, Yape, Plin, transferencia o en tienda.</p></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg><h3>Precios especiales</h3><p>Precios que se comparan. Y se ganan.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Momento interactivo: Plan Acumulativo -->
+  <section class="sec plan-sec" id="plan" aria-labelledby="planT">
+    <div class="wrap plan">
+      <div class="plan-copy reveal">
+        <p class="kicker">Plan Acumulativo</p>
+        <h2 id="planT">Sepáralo hoy desde S/ 50.</h2>
+        <p class="muted">Abona diario, semanal o como te acomode. Cuando completas el pago, el equipo es tuyo y te lo entregamos sellado, con su garantía.</p>
+        <ul class="ticks">
+          <li>Sin tarjeta de crédito</li><li>Sin intereses</li><li>Tú pones el ritmo</li>
+        </ul>
+      </div>
+      <div class="calc reveal" id="calc">
+        <label class="fld"><span>Equipo que quieres</span><select id="calcProduct"></select></label>
+        <div class="fld">
+          <span>Tu abono semanal: <b id="calcAmtOut">S/ 200</b></span>
+          <input type="range" id="calcAmt" min="50" max="1000" step="10" value="200" aria-label="Abono semanal en soles">
+        </div>
+        <div class="calc-out">
+          <div class="calc-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="calcBar"/></svg>
+            <div><b id="calcWeeks">0</b><span>semanas</span></div>
+          </div>
+          <p id="calcText" class="calc-text"></p>
+        </div>
+        <a class="btn btn-pink full" id="calcCta" target="_blank" rel="noopener">Separar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parte de pago + servicio técnico -->
+  <section class="sec" id="servicios-home" aria-labelledby="srvT">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="kicker">Servicios</p><h2 id="srvT">Renueva tu celular sin complicarte.</h2></div>
+      <div class="srv-grid">
+        <article class="srv reveal">
+          <span class="srv-n">01</span>
+          <h3>Tu equipo como parte de pago</h3>
+          <p>Deja tu celular y llévate uno nuevo con descuento inmediato. Aceptamos iPhone 12 en adelante y Samsung S22 en adelante.</p>
+          <p class="muted small">Revisamos estado físico, batería, pantalla, cámaras y Face ID o huella. Cotización justa, al instante.</p>
+          <a class="link-arrow" href="#/servicios">Cotizar mi equipo</a>
+        </article>
+        <article class="srv reveal">
+          <span class="srv-n">02</span>
+          <h3>Servicio técnico especializado</h3>
+          <p>Cambio de batería y pantalla, tapa posterior, reparación de placa, fallas de carga, audio y cámara, y software.</p>
+          <p class="muted small">Para iPhone, Samsung y otras marcas. Rápido y con garantía.</p>
+          <a class="link-arrow" href="#/servicios">Reservar cita</a>
+        </article>
+        <article class="srv reveal">
+          <span class="srv-n">03</span>
+          <h3>Unboxing en tienda</h3>
+          <p>Ven a cualquiera de nuestras 3 tiendas, abre tu equipo frente a ti y sal configurado.</p>
+          <p class="muted small">Te ayudamos a pasar tus fotos, WhatsApp y contactos.</p>
+          <a class="link-arrow" href="#/tiendas">Ver tiendas</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Familia Boxera -->
+  <section class="sec fam" aria-labelledby="famT">
+    <div class="wrap">
+      <div class="sec-head reveal center-head">
+        <p class="kicker">Familia Boxera</p>
+        <h2 id="famT">Más de <span class="counter" data-to="20000">20,000</span> clientes felices.</h2>
+        <p class="muted">Gracias por confiar en nosotros. Cada foto es un unboxing real en nuestras tiendas.</p>
+      </div>
+    </div>
+    <div class="fam-strip" aria-label="Fotos de clientes">
+      <div class="fam-track" id="famTrack"></div>
+    </div>
+    <div class="wrap">
+      <div class="quotes stagger">
+        <blockquote><p>“Fui con miedo porque compraba por Instagram por primera vez. Me lo entregaron sellado y con su garantía.”</p><cite>Cliente de San Miguel</cite></blockquote>
+        <blockquote><p>“Dejé mi iPhone 12 como parte de pago y me fui con el 15. Todo en una tarde.”</p><cite>Cliente de MegaPlaza</cite></blockquote>
+        <blockquote><p>“Lo separé con el plan acumulativo y lo fui pagando por semanas. Sin tarjeta.”</p><cite>Cliente de Miraflores</cite></blockquote>
+      </div>
+      <p class="muted small center">Testimonios de ejemplo para la demo. Reemplazar por reseñas reales antes de publicar.</p>
+    </div>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section class="sec" id="faq" aria-labelledby="faqT">
+    <div class="wrap faq-wrap">
+      <div class="sec-head reveal"><p class="kicker">Preguntas frecuentes</p><h2 id="faqT">Lo que todos preguntan antes de comprar.</h2>
+        <p class="muted">¿Otra duda? Escríbenos al <a href="tel:+51913251708">913 251 708</a>.</p></div>
+      <div class="faq" id="faqList">
+        <details><summary>¿Boxera es confiable?</summary><p>Tenemos 3 tiendas físicas en Lima (San Miguel, Miraflores y MegaPlaza), más de 359 mil seguidores en Instagram y más de 20,000 clientes. Puedes venir a ver tu equipo antes de pagar, y contamos con Libro de Reclamaciones.</p></details>
+        <details><summary>¿Los equipos son originales y nuevos?</summary><p>Sí. Los equipos nuevos llegan sellados y los abres tú. Cada celular sale con garantía de 12 meses.</p></details>
+        <details><summary>¿Cómo funciona el Plan Acumulativo?</summary><p>Separas el equipo desde S/ 50 y vas abonando diario, semanal o como prefieras. Cuando completas el pago, te entregamos el equipo nuevo y sellado.</p></details>
+        <details><summary>¿Cuánto demora el envío?</summary><p>En Lima Metropolitana el delivery es gratis y puede llegar el mismo día. A provincia enviamos con Olva Courier, normalmente entre 24 y 72 horas según la ciudad.</p></details>
+        <details><summary>¿Qué métodos de pago aceptan?</summary><p>Tarjeta de crédito o débito, Yape, Plin, transferencia bancaria y pago en tienda. En Lima también puedes pagar contra entrega.</p></details>
+        <details><summary>¿Puedo dejar mi celular como parte de pago?</summary><p>Sí, desde iPhone 12 y Samsung S22 en adelante. Lo evaluamos en tienda o por video y te damos una cotización al instante.</p></details>
+        <details><summary>¿Qué cubre la garantía?</summary><p>Fallas de fábrica durante 12 meses. Si algo falla, lo revisa nuestro servicio técnico y te lo resolvemos.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiendas -->
+  <section class="sec" id="tiendas-home" aria-labelledby="stT">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="kicker">Tiendas</p><h2 id="stT">Ven, pruébalo y llévatelo.</h2>
+        <p class="muted">Lunes a sábado de 9:00 a.m. a 9:00 p.m. · Domingos de 10:30 a.m. a 9:00 p.m.</p></div>
+      <div class="stores stagger" id="storesHome"></div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="sec final" aria-labelledby="finT">
+    <div class="wrap final-in reveal">
+      <img src="assets/img/logo-mark.png" alt="" class="final-mark" width="120" height="120">
+      <h2 id="finT">Tu próximo unboxing empieza aquí.</h2>
+      <p class="muted">Regístrate y llévate S/ 100 de descuento en tu primera compra.</p>
+      <div class="cta-row center"><button class="btn btn-pink" data-open-promo>Quiero mi descuento</button><a class="btn btn-ghost" href="#/tienda">Ir a la tienda</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═════════════ VISTAS DINÁMICAS ═════════════ -->
+<div id="view-page" class="view page" hidden></div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#/" class="brand"><img src="assets/img/logo-mark.png" alt="" width="40" height="40"><span class="wordmark">BOXERA<small>Tecnología que conecta</small></span></a>
+      <p class="muted small">iPhone, Samsung y productos Apple con garantía real, atención personalizada y envíos a todo el Perú.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/boxera.pe/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="fill"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61559987741269" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a href="https://www.tiktok.com/@boxera.pe" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.5 4.5 5 4.8"/></svg></a>
+        <a href="https://www.threads.com/@boxera.pe" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24"><path d="M17 8.5C16 6 14.2 5 12 5 8 5 6 8 6 12s2 7 6 7c3 0 5-1.6 5-4 0-2.6-2.6-3.6-5.2-3.2-2 .3-2.8 1.5-2.6 2.6.3 1.6 2.6 2 3.9 1 1.3-1 1.6-3 1.4-5"/></svg></a>
+        <a id="footWa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Tienda</h4><a href="#/tienda/iphone">iPhone</a><a href="#/tienda/samsung">Samsung</a><a href="#/tienda/ipad">iPad</a><a href="#/tienda/mac">MacBook</a><a href="#/tienda/watch">Watch</a><a href="#/tienda/accesorios">Accesorios</a></div>
+    <div><h4>Ayuda</h4><a href="#/servicios">Servicios</a><a href="#/tiendas">Tiendas y horarios</a><a href="#/info/envios">Política de envío</a><a href="#/info/terminos">Términos y condiciones</a><a href="#/info/privacidad">Política de privacidad</a><a href="#/info/reclamos" class="reclamos">Libro de Reclamaciones</a></div>
+    <div><h4>Contacto</h4><a href="tel:+51913251708">913 251 708</a><a href="mailto:oficinayredesbox@gmail.com">oficinayredesbox@gmail.com</a><p class="muted small">Lun a sáb 9:00 a.m. a 9:00 p.m.<br>Dom 10:30 a.m. a 9:00 p.m.</p>
+      <div class="pay-icons" aria-label="Métodos de pago"><span>VISA</span><span>Mastercard</span><span>Yape</span><span>Plin</span><span>BCP</span></div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><p>© <span id="year"></span> Boxera.pe · Todos los derechos reservados</p><a href="#/panel" class="muted small">Panel de la tienda (demo)</a></div>
+</footer>
+
+<!-- Pestaña lateral del descuento -->
+<button class="promo-tab" id="promoTab" data-open-promo aria-label="Abrir registro para obtener S/ 100 de descuento">
+  <span>S/ 100 de descuento</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1s3.5 1 5 1c1.5 0 5 1.5 5-1s-3.5-2-5 1"/></svg>
+</button>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+</a>
+
+<!-- Modal de registro con descuento -->
+<div class="modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoT" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card promo-card">
+    <button class="x" data-close aria-label="Cerrar">×</button>
+    <div class="promo-art" aria-hidden="true">
+      <div class="gift"><div class="gift-lid"></div><div class="gift-body"></div><div class="gift-coupon">S/ 100</div></div>
+    </div>
+    <div class="promo-body" id="promoBody">
+      <p class="kicker pink">Solo por registrarte</p>
+      <h2 id="promoT">S/ 100 de descuento en tu primera compra.</h2>
+      <p class="muted small">Déjanos tus datos y te damos tu código al instante. Válido en equipos desde S/ 1,000.</p>
+      <form id="promoForm" novalidate>
+        <label class="fld"><span>Nombres y apellidos</span><input name="name" autocomplete="name" required placeholder="Ej. María Quispe"></label>
+        <label class="fld"><span>Correo</span><input name="email" type="email" autocomplete="email" required placeholder="tucorreo@gmail.com"></label>
+        <label class="fld"><span>Celular</span><div class="tel"><em>+51</em><input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required placeholder="9XX XXX XXX" maxlength="11"></div></label>
+        <label class="check"><input type="checkbox" name="ok" required> <span>Acepto la <a href="#/info/privacidad" data-close>política de privacidad</a> y recibir ofertas de Boxera.</span></label>
+        <p class="form-err" role="alert"></p>
+        <button class="btn btn-pink full" type="submit">Quiero mi descuento</button>
+      </form>
+    </div>
+    <div class="promo-done" id="promoDone" hidden>
+      <p class="kicker pink">¡Listo, <span id="promoName"></span>!</p>
+      <h2>Tu código es tuyo.</h2>
+      <button class="coupon" id="couponCopy" aria-label="Copiar código de descuento"><b id="couponCode">BOXERA100</b><span>Toca para copiar</span></button>
+      <p class="muted small">Ya lo dejamos aplicado en tu carrito. Válido para tu primera compra desde S/ 1,000.</p>
+      <a class="btn btn-pink full" href="#/tienda" data-close>Empezar a comprar</a>
+    </div>
+  </div>
+</div>
+
+<!-- Buscador -->
+<div class="modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Buscar productos" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card search-card">
+    <div class="search-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="searchInput" placeholder="Busca iPhone 16, MacBook, Watch…" aria-label="Buscar"><button class="x" data-close aria-label="Cerrar">×</button></div>
+    <div id="searchResults" class="search-res"></div>
+  </div>
+</div>
+
+<!-- Carrito lateral -->
+<aside class="drawer" id="cartDrawer" aria-label="Carrito" hidden>
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel">
+    <div class="drawer-head"><h2>Tu carrito</h2><button class="x" data-close aria-label="Cerrar carrito">×</button></div>
+    <div class="ship-meter" id="shipMeter"></div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -224,84 +224,70 @@ function initCountdown() {
   tick(); setInterval(tick, 1000);
 }
 
-/* ───────── HERO: la caja se abre con el scroll ───────── */
-const hero = $('#hero'), stage = $('.stage', hero);
-const bands = $$('.band', hero).map((el, i, all) => ({ el, a: +el.dataset.a, b: +el.dataset.b, first: i === 0, last: i === all.length - 1, op: -1, k: -1 }));
-const ENTRIES = ['rise', 'punch', 'scatter', 'rise'];
-function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
-bands.forEach((b, bi) => {
-  const h = $('.split', b.el); if (!h) return;
-  const text = h.textContent.trim(), r = rng(7 + bi * 31), mode = ENTRIES[bi];
-  h.classList.add(mode);
-  const words = text.split(' ');
-  let ci = 0; const total = text.replace(/ /g, '').length;
-  const vis = words.map((w, wi) => {
-    const th = (wi / words.length) * 0.45;
-    const em = mode === 'punch' && wi === words.length - 1 ? ' em' : '';
-    const inner = mode === 'scatter' ? [...w].map(ch => {
-      const t = ((ci++ / total) * 0.35 + r() * 0.2).toFixed(3);
-      return `<span class="c" style="--th:${t};--jx:${((r() - .5) * 90).toFixed(0)}px;--jy:${((r() - .5) * 70).toFixed(0)}px;--jr:${((r() - .5) * 50).toFixed(0)}deg">${ch}</span>`;
-    }).join('') : esc(w);
-    return `<span class="w${em}" style="--th:${th.toFixed(3)}">${inner}</span>`;
-  }).join(' ');
-  h.innerHTML = `<span class="sr">${esc(text)}</span><span aria-hidden="true">${vis}</span>`;
+/* ───────── HERO: pantalla de carga con el logo + abanico de iPhones ───────── */
+const hero = $('#hero'), fan = $('#fan'), loader = $('#loader');
+// (el hero anterior se animaba con el scroll; estos dos quedan para que el router siga igual)
+function applyHeroMode() {}
+function disableScrub() {}
+
+// Quita el fondo blanco de las fotos para que floten con sombra sobre el gris.
+// Si el navegador no lo permite (por ejemplo abriendo el archivo sin servidor), la foto queda tal cual.
+function cutout(im) {
+  return new Promise(res => {
+    const run = () => {
+      try {
+        const s = Math.min(1, 900 / Math.max(im.naturalWidth, im.naturalHeight));
+        const w = Math.round(im.naturalWidth * s), h = Math.round(im.naturalHeight * s);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
+        const d = x.getImageData(0, 0, w, h), p = d.data, bg = new Uint8Array(w * h), q = new Int32Array(w * h);
+        let qh = 0, qt = 0;
+        const blank = i => { const r = p[i * 4], g = p[i * 4 + 1], b = p[i * 4 + 2], mn = Math.min(r, g, b); return p[i * 4 + 3] < 24 || (mn >= 236 && Math.max(r, g, b) - mn < 14); };
+        const push = i => { if (!bg[i] && blank(i)) { bg[i] = 1; q[qt++] = i; } };
+        for (let X = 0; X < w; X++) { push(X); push((h - 1) * w + X); }
+        for (let Y = 0; Y < h; Y++) { push(Y * w); push(Y * w + w - 1); }
+        while (qh < qt) { const i = q[qh++], X = i % w; if (X > 0) push(i - 1); if (X < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w); }
+        let x0 = w, y0 = h, x1 = 0, y1 = 0;
+        for (let i = 0; i < w * h; i++) {
+          if (bg[i]) { p[i * 4 + 3] = 0; continue; }
+          const X = i % w, Y = (i / w) | 0;
+          if ((X > 0 && bg[i - 1]) || (X < w - 1 && bg[i + 1]) || (Y > 0 && bg[i - w]) || (Y < h - 1 && bg[i + w])) {
+            const mn = Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]); p[i * 4 + 3] = Math.min(p[i * 4 + 3], Math.max(0, (255 - mn) * 6));
+          }
+          if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
+        }
+        if (x1 <= x0 || y1 <= y0) return res();
+        x.putImageData(d, 0, 0);
+        const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+        o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+        im.src = o.toDataURL('image/png'); im.classList.add('cut');
+      } catch { /* lienzo bloqueado: se usa la foto original */ }
+      res();
+    };
+    if (im.complete && im.naturalWidth) run(); else { im.addEventListener('load', run, { once: true }); im.addEventListener('error', () => res(), { once: true }); }
+  });
+}
+
+const onHome = () => { const h = location.hash; return !h || h === '#/' || !h.startsWith('#/'); };
+function heroReady() {
+  hero.classList.add('ready');
+  document.body.classList.remove('cargando');
+  if (loader) { loader.classList.add('out'); setTimeout(() => loader.remove(), 900); }
+}
+(function startHero() {
+  const cuts = Promise.all($$('img[data-cut]', fan).map(cutout));
+  if (RM.matches || !onHome() || !loader) { if (loader) loader.remove(); cuts.then(() => hero.classList.add('ready')); hero.classList.add('ready'); return; }
+  document.body.classList.add('cargando');
+  const minTime = new Promise(r => setTimeout(r, 1700)), maxTime = new Promise(r => setTimeout(r, 3500));
+  Promise.race([Promise.all([cuts, minTime]), maxTime]).then(heroReady);
+})();
+// Los iPhones siguen suavemente al cursor
+hero.addEventListener('mousemove', e => {
+  if (RM.matches) return;
+  const r = hero.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width - .5, my = (e.clientY - r.top) / r.height - .5;
+  $$('.fp', fan).forEach((p, i) => { const k = 12 + i * 8; p.style.translate = `${(mx * k).toFixed(1)}px ${(my * k).toFixed(1)}px`; });
 });
-const GATES = [
-  '(max-width: 720px)',
-  '(orientation: portrait) and (max-width: 1024px)',
-  '(orientation: portrait) and (pointer: coarse)',
-  '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-  '(prefers-reduced-motion: reduce)'
-];
-let scrubOn = false, target = 0, shown = 0, rafId = null, lastTick = 0, heroOnScreen = true, loadK = 0, loadStart = 0;
-const vars = {};
-const setVar = (el, k, v) => { const s = v.toFixed(3); if (vars[k] !== s) { vars[k] = s; el.style.setProperty(k, s); } };
-function heroProgress() {
-  const r = hero.getBoundingClientRect(), range = hero.offsetHeight - innerHeight;
-  return range > 0 ? clamp(-r.top / range, 0, 1) : 0;
-}
-function paint(p) {
-  setVar(stage, '--p', p);
-  setVar(stage, '--lid', smooth(p, 0.1, 0.46));
-  setVar(stage, '--rise', smooth(p, 0.36, 0.8));
-  setVar(stage, '--rise2', smooth(p, 0.42, 0.86));
-  for (const b of bands) {
-    const f = 0.055;
-    let op = (b.first ? 1 : smooth(p, b.a, b.a + f)) * (b.last ? 1 : 1 - smooth(p, b.b - f, b.b));
-    let k = clamp((p - b.a) / Math.min(0.12, (b.b - b.a) * 0.5), 0, 1);
-    if (b.first) k = Math.max(b.a === 0 && p < 0.001 ? 0 : k, loadK);
-    if (Math.abs(op - b.op) > 0.004) { b.op = op; b.el.style.opacity = op.toFixed(3); b.el.style.visibility = op < 0.01 ? 'hidden' : 'visible'; }
-    if (Math.abs(k - b.k) > 0.008 || (k === 1 && b.k !== 1)) { b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
-  }
-}
-function tick(now) {
-  const dt = Math.min(100, now - (lastTick || now)); lastTick = now;
-  if (loadK < 1) loadK = clamp((now - loadStart) / 1300, 0, 1);
-  shown += (target - shown) * (1 - Math.pow(1 - 0.14, dt / 16.667));
-  if (Math.abs(target - shown) < 0.0004 && loadK >= 1) { shown = target; rafId = null; lastTick = 0; }
-  else rafId = requestAnimationFrame(tick);
-  paint(shown);
-}
-function onScroll() { target = heroProgress(); if (rafId === null && heroOnScreen && scrubOn) rafId = requestAnimationFrame(tick); }
-function enableScrub() {
-  if (scrubOn) return; scrubOn = true;
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
-  bands.forEach(b => { b.op = -1; b.k = -1; b.el.style.opacity = ''; b.el.style.visibility = ''; });
-  for (const k in vars) delete vars[k];
-  loadStart = performance.now(); target = shown = heroProgress();
-  rafId = requestAnimationFrame(tick);
-}
-function disableScrub() {
-  if (!scrubOn) return; scrubOn = false;
-  removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll);
-  if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-  ['--p', '--lid', '--rise', '--rise2'].forEach(k => { stage.style.removeProperty(k); delete vars[k]; });
-  bands.forEach(b => { b.el.style.opacity = ''; b.el.style.visibility = ''; b.el.style.setProperty('--k', '1'); });
-}
-function applyHeroMode() { if (GATES.some(q => matchMedia(q).matches)) disableScrub(); else enableScrub(); }
-const MQLS = GATES.map(q => matchMedia(q));
-MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
-new IntersectionObserver(([e]) => { heroOnScreen = e.isIntersecting; if (heroOnScreen) onScroll(); }).observe(hero);
+hero.addEventListener('mouseleave', () => $$('.fp', fan).forEach(p => p.style.translate = '0px 0px'));
 
 /* ───────── entradas y vida ───────── */
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -371,7 +357,12 @@ function setPage(html) {
 let firstRoute = true;
 function route() {
   const h = location.hash || '#/';
-  if (!h.startsWith('#/')) return;
+  if (!h.startsWith('#/')) {
+    // Ancla dentro del inicio (ej. #plan): si estamos en otra página, volver al inicio y bajar a la sección
+    if (homeView.hidden) { pageView.hidden = true; homeView.hidden = false; }
+    const t = document.getElementById(h.slice(1)); if (t) setTimeout(() => t.scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }), 30);
+    return;
+  }
   const [path, qs] = h.slice(1).split('?');
   const parts = path.split('/').filter(Boolean);
   const q = new URLSearchParams(qs || '');
@@ -861,7 +852,7 @@ function viewPanel() {
 /* ───────── arranque ───────── */
 $('#year').textContent = new Date().getFullYear();
 const waHref = wa('Hola Boxera, quiero información sobre un equipo.');
-$('#waFloat').href = waHref; $('#footWa').href = waHref;
+$('#waFloat').href = waHref; $('#footWa').href = waHref; $('#helpWa').href = waHref;
 renderHome(); renderCart(); initCountdown(); observeReveals();
 route();
 maybeAutoPromo();

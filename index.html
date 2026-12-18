@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boxera.pe | iPhone, Samsung, iPad y Mac con garantía de 12 meses</title>
 <meta name="description" content="Tienda oficial Boxera: iPhone, Samsung, iPad, MacBook y Apple Watch con garantía de 12 meses. 3 tiendas en Lima, delivery gratis en Lima Metropolitana y envíos a todo el Perú.">
-<meta name="theme-color" content="#0a0c1f">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <!-- DEPLOY STEP: cambiar og:url y og:image por la URL absoluta publicada -->
 <meta property="og:type" content="website">
@@ -15,14 +15,19 @@
 <meta property="og:image" content="assets/img/hero-ip17pm.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<!-- Ambiente fijo de fondo -->
-<div class="ambient" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="grain"></i></div>
+<!-- Pantalla de carga con el logo -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-orb">
+    <svg class="ld-ring" viewBox="0 0 200 200"><defs><linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#375FF5"/><stop offset=".5" stop-color="#7b3ff2"/><stop offset="1" stop-color="#FF0A78"/></linearGradient></defs><circle cx="100" cy="100" r="95"/></svg>
+    <div class="ld-in"><img src="assets/img/logo-mark.png" alt=""><span>BOXERA</span></div>
+  </div>
+</div>
 
 <!-- Barra de promos -->
 <div class="promo" role="region" aria-label="Beneficios">
@@ -38,33 +43,45 @@
       <img src="assets/img/logo-mark.png" alt="" width="40" height="40">
       <span class="wordmark">BOXERA<small>Tecnología que conecta</small></span>
     </a>
-    <nav class="links" aria-label="Principal">
-      <a href="#/tienda/iphone">iPhone</a>
-      <a href="#/tienda/samsung">Samsung</a>
-      <a href="#/tienda/ipad">iPad</a>
-      <a href="#/tienda/mac">MacBook</a>
-      <a href="#/tienda/watch">Watch</a>
-      <a href="#/tienda/accesorios">Accesorios</a>
-      <a href="#/servicios">Servicios</a>
-      <a href="#/tiendas">Tiendas</a>
-    </nav>
+    <button class="search-pill" id="openSearch" aria-label="Buscar productos">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>¿Qué estás buscando? iPhone 17, MacBook, Apple Watch…</span>
+    </button>
     <div class="actions">
-      <button class="icon-btn" id="openSearch" aria-label="Buscar productos">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      </button>
+      <a class="act" href="#/tiendas">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="tx">Tiendas<small>3 en Lima</small></span>
+      </a>
+      <a class="act" id="helpWa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+        <span class="tx">Ayuda<small>WhatsApp</small></span>
+      </a>
       <a class="icon-btn" href="#/cuenta" id="accountBtn" aria-label="Mi cuenta">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
         <span class="acc-name" id="accName"></span>
       </a>
       <button class="icon-btn cart-btn" id="openCart" aria-label="Abrir carrito">
-        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="count" id="cartCount">0</span>
+        <span class="tx-cart">Carrito</span>
       </button>
       <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
         <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
+  <nav class="links" aria-label="Principal"><div class="links-in">
+    <a href="#/tienda/iphone">iPhone</a>
+    <a href="#/tienda/samsung">Samsung</a>
+    <a href="#/tienda/mac">Mac</a>
+    <a href="#/tienda/ipad">iPad</a>
+    <a href="#/tienda/watch">Watch</a>
+    <a href="#/tienda/accesorios">Accesorios</a>
+    <a href="#/servicios">Parte de pago</a>
+    <a href="#plan" class="hot">Plan Acumulativo</a>
+    <a href="#/servicios">Servicio Técnico</a>
+    <a href="#/tiendas">Tiendas</a>
+  </div></nav>
 </header>
 
 <!-- Menú móvil -->
@@ -77,99 +94,69 @@
 <!-- ═════════════ INICIO ═════════════ -->
 <div id="view-home" class="view">
 
-  <!-- HERO: la caja que se abre con el scroll -->
+  <!-- HERO: estilo tienda, centrado y claro -->
   <section class="hero" id="hero" aria-label="Boxera, tecnología que conecta">
-    <div class="stage">
-      <div class="stage-glow" aria-hidden="true"></div>
-      <svg class="neon-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path class="nl nl1" d="M-20 700 C 300 640, 420 520, 700 560 S 1200 760, 1640 600"/>
-        <path class="nl nl2" d="M-20 260 C 260 300, 520 180, 820 240 S 1300 120, 1640 220"/>
-      </svg>
-      <div class="scene" aria-hidden="true">
-        <svg viewBox="0 -100 400 520" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="gL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5677ff"/><stop offset="1" stop-color="#2a42c2"/></linearGradient>
-            <linearGradient id="gR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3384"/><stop offset="1" stop-color="#bd0d52"/></linearGradient>
-            <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7e96ff"/><stop offset="1" stop-color="#3d63f5"/></linearGradient>
-            <linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05061a"/><stop offset="1" stop-color="#1b1f55"/></linearGradient>
-            <radialGradient id="gGlow"><stop offset="0" stop-color="#ff3d86" stop-opacity=".9"/><stop offset=".5" stop-color="#5d7dff" stop-opacity=".35"/><stop offset="1" stop-color="#5d7dff" stop-opacity="0"/></radialGradient>
-            <clipPath id="cOpen"><polygon points="70,175 200,100 330,175 200,250"/></clipPath>
-            <clipPath id="cPhones"><polygon points="70,175 200,250 330,175 400,175 400,-100 0,-100 0,175"/></clipPath>
-            <filter id="fBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-          </defs>
-          <!-- pedestal neón -->
-          <ellipse cx="200" cy="392" rx="196" ry="66" fill="none" stroke="#f5196e" stroke-width="6" opacity=".55" filter="url(#fBlur)"/>
-          <ellipse cx="200" cy="392" rx="196" ry="66" fill="none" stroke="#ff6aa5" stroke-width="1.6"/>
-          <ellipse cx="200" cy="392" rx="160" ry="52" fill="none" stroke="#5d7dff" stroke-width="1.4" stroke-dasharray="4 8" opacity=".8"/>
-          <ellipse cx="200" cy="400" rx="140" ry="30" fill="#000" opacity=".45" filter="url(#fBlur)"/>
-          <!-- interior de la caja -->
-          <g clip-path="url(#cOpen)">
-            <polygon points="70,175 200,100 330,175 200,250" fill="url(#gIn)"/>
-            <polygon points="70,175 200,100 200,170 70,245" fill="#0c0e2e"/>
-            <polygon points="200,100 330,175 330,245 200,170" fill="#160b2f"/>
-            <ellipse class="inner-glow" cx="200" cy="190" rx="110" ry="60" fill="url(#gGlow)"/>
-          </g>
-          <!-- resplandor detrás de los teléfonos -->
-          <!-- teléfonos que salen de la caja -->
-          <g clip-path="url(#cPhones)">
-            <g class="ph-back-g"><image href="assets/img/hero-ip17p.png" x="86" y="272" width="190" height="212" transform="rotate(-9 181 378)"/></g>
-            <g class="ph-front-g"><image href="assets/img/hero-ip17pm.png" x="128" y="262" width="200" height="223" transform="rotate(4 228 373)"/></g>
-          </g>
-          <!-- caras frontales -->
-          <polygon points="70,175 200,250 200,390 70,315" fill="url(#gL)"/>
-          <polygon points="200,250 330,175 330,315 200,390" fill="url(#gR)"/>
-          <text x="84" y="206" transform="skewY(30)" fill="#fff" font-family="Montserrat, sans-serif" font-weight="800" font-size="24" textLength="104" lengthAdjust="spacingAndGlyphs">BOXERA</text>
-          <text x="88" y="226" transform="skewY(30)" fill="#c9d3ff" font-family="Montserrat, sans-serif" font-weight="600" font-size="8.4" textLength="96" lengthAdjust="spacingAndGlyphs">TECNOLOGÍA QUE CONECTA</text>
-          <image href="assets/img/logo-mark.png" x="232" y="398" width="64" height="64" transform="skewY(-30)" opacity=".95"/>
-          <polyline points="70,175 200,250 330,175" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
-          <line x1="200" y1="250" x2="200" y2="390" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
-          <!-- chispas -->
-          <g class="spark"><circle class="spark-pulse" cx="96" cy="40" r="2.4" fill="#fff"/><circle class="spark-pulse" cx="318" cy="10" r="1.8" fill="#ff6aa5"/><circle class="spark-pulse" cx="300" cy="120" r="2.2" fill="#9db0ff"/><circle class="spark-pulse" cx="110" cy="-40" r="1.6" fill="#ff6aa5"/></g>
-          <!-- tapa -->
-          <g class="lid-g">
-            <polygon points="70,159 200,234 200,250 70,175" fill="#2f4bd4"/>
-            <polygon points="200,234 330,159 330,175 200,250" fill="#cf1460"/>
-            <polygon points="70,159 200,84 330,159 200,234" fill="url(#gT)"/>
-            <image href="assets/img/logo-mark.png" x=".27" y=".27" width=".46" height=".46" transform="matrix(130,-75,130,75,70,159)"/>
-            <polyline points="70,159 200,234 330,159" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>
-          </g>
-        </svg>
+    <div class="wrap hero-in">
+      <p class="eyebrow rv">Nuevo · Ya disponible en Boxera</p>
+      <h1 class="rv">iPhone 17 Pro</h1>
+      <p class="sub rv">Original. Sellado. Tuyo. Con 12 meses de garantía y delivery hoy mismo en Lima.</p>
+      <p class="hero-price rv">Desde <b>S/ 5,000</b> o sepáralo con <b>S/ 50</b></p>
+      <div class="cta-row rv">
+        <a class="btn btn-pink" href="#/producto/iphone-17-pro">Comprar</a>
+        <a class="btn btn-line" href="#/servicios">Cotiza tu equipo usado</a>
       </div>
-
-      <div class="band b1" data-a="0" data-b="0.30">
-        <p class="eyebrow chip">Tienda oficial · 359 mil seguidores</p>
-        <h1 class="split">Tecnología que conecta.</h1>
-        <p class="sub">iPhone, Samsung, iPad, Mac y Watch con garantía real de 12 meses.</p>
-        <div class="cta-row hero-static-cta"><a class="btn btn-pink" href="#/tienda/iphone">Ver iPhones</a><a class="btn btn-ghost" href="#/tienda">Toda la tienda</a></div>
+      <div class="fan" id="fan" aria-label="iPhone 17 Pro en azul y naranja, iPhone 16 Pro Max en titanio desierto">
+        <div class="fp fp-l"><div class="fl"><img src="assets/img/hero-ip17p.png" alt="iPhone 17 Pro azul profundo" data-cut></div></div>
+        <div class="fp fp-r"><div class="fl"><img src="assets/img/ip16pm.jpg" alt="iPhone 16 Pro Max titanio desierto" data-cut></div></div>
+        <div class="fp fp-c"><div class="fl"><img src="assets/img/hero-ip17pm.png" alt="iPhone 17 Pro Max naranja cósmico" data-cut></div></div>
       </div>
-      <div class="band b2" data-a="0.30" data-b="0.56">
-        <h2 class="split">Original. Sellado. Tuyo.</h2>
-        <p class="sub">Lo abres tú. Nadie lo abrió antes.</p>
-      </div>
-      <div class="band b3" data-a="0.56" data-b="0.80">
-        <h2 class="split">Y viene con regalo.</h2>
-        <p class="sub">Mica, case y cargador completo en cada iPhone.</p>
-      </div>
-      <div class="band b4" data-a="0.80" data-b="1.01">
-        <h2 class="split">Elige el tuyo.</h2>
-        <p class="sub">Delivery gratis en Lima. Envíos a todo el Perú.</p>
-        <div class="cta-row">
-          <a class="btn btn-pink" href="#/tienda/iphone">Ver iPhones</a>
-          <a class="btn btn-ghost" href="#/tienda">Toda la tienda</a>
-        </div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true"><span></span>Desliza para abrir</div>
     </div>
+    <p class="hero-gift rv">Mica + case + cargador de regalo en cada iPhone</p>
   </section>
+
+  <!-- Beneficios -->
+  <div class="benefits-bar" aria-label="Por qué comprar en Boxera">
+    <ul class="wrap benefits">
+      <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>12 meses de garantía</h3><p>En todos los celulares. Por escrito.</p></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><div><h3>Delivery gratis en Lima</h3><p>Lima Metropolitana, todos los días.</p></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><h3>Envíos a todo el Perú</h3><p>Con Olva Courier. Gratis en equipos.</p></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4z"/><path d="M4 11h16M8 15h3"/></svg><div><h3>Pago seguro</h3><p>Tarjeta, Yape, Plin o en tienda.</p></div></li>
+    </ul>
+  </div>
 
   <!-- Categorías -->
   <section class="sec cats" aria-labelledby="catsT">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="kicker">Categorías</p>
-        <h2 id="catsT">¿Qué vas a estrenar?</h2>
+        <h2 id="catsT">Compra por categoría</h2>
       </div>
       <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- Banners destacados -->
+  <section class="sec tight" aria-label="Destacados">
+    <div class="wrap banners">
+      <div class="ban dark reveal">
+        <h3>Galaxy S26 Ultra</h3><p>El Samsung más potente. Ya en Boxera.</p>
+        <div class="ban-ctas"><a class="btn btn-pink" href="#/producto/galaxy-s26-ultra">Comprar</a><a class="lnk" href="#/tienda/samsung">Ver Samsung</a></div>
+        <div class="vis"><span class="big-n">S26</span></div>
+      </div>
+      <div class="ban gris reveal">
+        <h3>MacBook Pro M4 Max</h3><p>Potencia de otro nivel para crear.</p>
+        <div class="ban-ctas"><a class="btn btn-pink" href="#/producto/macbook-pro-m4-max-16">Comprar</a><a class="lnk" href="#/tienda/mac">Ver todos los Mac</a></div>
+        <div class="vis"><img src="assets/img/mbp-m4max16.jpg" alt="MacBook Pro M4 Max" loading="lazy"></div>
+      </div>
+      <div class="ban azul reveal">
+        <h3>Tu equipo vale más aquí</h3><p>Déjalo como parte de pago y estrena hoy.</p>
+        <div class="ban-ctas"><a class="btn btn-dark" href="#/servicios">Cotizar mi equipo</a></div>
+        <div class="vis"><svg viewBox="0 0 24 24" class="ban-ico"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></div>
+      </div>
+      <div class="ban rosa reveal">
+        <h3>Plan Acumulativo</h3><p>Sepáralo hoy y págalo a tu ritmo.</p>
+        <div class="ban-ctas"><a class="btn btn-dark" href="#plan">Calcular mi plan</a></div>
+        <div class="vis"><span class="big-n">S/ 50</span></div>
+      </div>
     </div>
   </section>
 
@@ -177,7 +164,10 @@
   <section class="sec" aria-labelledby="topT">
     <div class="wrap">
       <div class="sec-head row reveal">
-        <div><p class="kicker">Lo más pedido</p><h2 id="topT">Los que más se llevan</h2></div>
+        <h2 id="topT">Lo más buscado</h2>
+        <p class="muted">Precios con stock real. Pregunta por WhatsApp y te mandamos foto y video del equipo.</p>
+      </div>
+      <div class="tabs-wrap reveal">
         <div class="tabs" role="tablist" aria-label="Filtrar destacados">
           <button role="tab" aria-selected="true" data-top="all">Todos</button>
           <button role="tab" aria-selected="false" data-top="iphone">iPhone</button>
@@ -210,27 +200,9 @@
           </div>
         </div>
         <div class="deal-art" aria-hidden="true">
-          <div class="ring r1"></div><div class="ring r2"></div>
           <img src="assets/img/ip16pm.jpg" alt="">
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Beneficios -->
-  <section class="sec" aria-labelledby="benT">
-    <div class="wrap">
-      <div class="sec-head reveal center-head">
-        <p class="kicker">Por qué Boxera</p>
-        <h2 id="benT">Comprar tu equipo no tiene que dar miedo.</h2>
-      </div>
-      <ul class="benefits stagger">
-        <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Garantía de 12 meses</h3><p>Todos nuestros celulares la tienen. Por escrito.</p></li>
-        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><h3>Delivery gratis en Lima</h3><p>Lima Metropolitana, todos los días.</p></li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Envíos a todo el Perú</h3><p>A provincia con Olva Courier. Gratis en equipos.</p></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 7h16v11H4z"/><path d="M4 11h16M8 15h3"/></svg><h3>Pago seguro</h3><p>Tarjeta, Yape, Plin, transferencia o en tienda.</p></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg><h3>Precios especiales</h3><p>Precios que se comparan. Y se ganan.</p></li>
-      </ul>
     </div>
   </section>
 
